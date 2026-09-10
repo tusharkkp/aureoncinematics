@@ -1,579 +1,392 @@
-# Project Aureon
+# ✨ Project Aureon
 
-создай пустой проект с такими стилями @import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap');
+A modern, cinematic web experience built with a clean visual system, glassmorphism effects, smooth animations, responsive layouts, and a distinctive **Bagel Fat One** typography style.
 
-@custom-variant dark (&:is(.dark *));
+Project Aureon focuses on creating an immersive interface that combines minimal design with cinematic visual elements such as video backgrounds, film-inspired animations, floating elements, and glass-effect navigation.
 
-:root {
-  --font-size: 16px;
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-  --card: #fafafa;
-  --card-foreground: #0a0a0a;
-  --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
-  --primary: #0a0a0a;
-  --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #0a0a0a;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #0a0a0a;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: #e4e4e7;
-  --input: #f4f4f5;
-  --input-background: #ffffff;
-  --switch-background: #e4e4e7;
-  --font-weight-medium: 500;
-  --font-weight-normal: 400;
-  --ring: #a1a1aa;
-  
-  /* Simplified accent colors */
-  --accent-blue: #2563eb;
-  --accent-emerald: #059669;
-  --accent-purple: #7c3aed;
-  
-  --radius: 0.75rem;
+---
+
+## 🎨 Features
+
+* 🌗 **Dark & Light Theme**
+
+  * Dedicated light and dark color systems
+  * Theme-aware UI components and surfaces
+
+* 🎬 **Cinematic Visual Experience**
+
+  * Full-screen video backgrounds
+  * Film-inspired animations
+  * Projector-light effects
+  * Film grain animation
+  * Scrolling film-strip effects
+
+* 🪟 **Glassmorphism UI**
+
+  * Frosted glass surfaces
+  * Backdrop blur
+  * Transparent navigation elements
+  * Subtle borders and layered shadows
+
+* ✨ **Smooth Animations**
+
+  * Floating elements
+  * Pulsing glow effects
+  * Horizontal drifting animations
+  * Hanging-photo sway animations
+  * Rope movement effects
+  * Smooth transitions
+
+* 📱 **Responsive Design**
+
+  * Mobile-specific optimizations
+  * Dynamic viewport support
+  * Mobile navigation support
+  * Horizontal overflow prevention
+  * Touch-friendly interactions
+
+* ♿ **Reduced Motion Support**
+
+  * Respects the user's `prefers-reduced-motion` setting
+  * Animations and transitions are reduced when requested
+
+* 🎯 **Custom Design System**
+
+  * Centralized CSS variables
+  * Reusable colors
+  * Consistent spacing and border radius
+  * Reusable shadow and animation utilities
+
+---
+
+## 🖼️ Design System
+
+Aureon uses a centralized CSS design system built around CSS custom properties.
+
+### Colors
+
+The interface includes a neutral monochrome foundation with simplified accent colors:
+
+| Color             | Value     |
+| ----------------- | --------- |
+| 🔵 Accent Blue    | `#2563eb` |
+| 🟢 Accent Emerald | `#059669` |
+| 🟣 Accent Purple  | `#7c3aed` |
+| 🔴 Destructive    | `#ef4444` |
+| ⚫ Primary         | `#0a0a0a` |
+| ⚪ Background      | `#ffffff` |
+
+The dark theme switches the primary surfaces to deep blacks and dark grays while maintaining readable foreground and muted colors.
+
+---
+
+## 🔤 Typography
+
+Aureon uses **Bagel Fat One** as its distinctive display font.
+
+```css
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap');
+```
+
+A dedicated utility class is also provided:
+
+```css
+.font-bagel {
+  font-family: 'Bagel Fat One', cursive;
 }
+```
 
-.dark {
-  --background: #0a0a0a;
-  --foreground: #fafafa;
-  --card: #1a1a1a;
-  --card-foreground: #fafafa;
-  --popover: #1a1a1a;
-  --popover-foreground: #fafafa;
-  --primary: #fafafa;
-  --primary-foreground: #0a0a0a;
-  --secondary: #1a1a1a;
-  --secondary-foreground: #fafafa;
-  --muted: #1a1a1a;
-  --muted-foreground: #a1a1aa;
-  --accent: #1a1a1a;
-  --accent-foreground: #fafafa;
-  --destructive: #ef4444;
-  --destructive-foreground: #fafafa;
-  --border: #27272a;
-  --input: #1a1a1a;
-  --ring: #71717a;
+The project also defines a structured typography hierarchy for headings, paragraphs, labels, buttons, and inputs.
+
+---
+
+## 🪟 Glassmorphism
+
+The project includes reusable glass-effect utilities.
+
+### Glass Effect
+
+```css
+.glass-effect
+```
+
+Provides:
+
+* Transparent background
+* Backdrop blur
+* Saturation enhancement
+* Subtle borders
+* Layered shadows
+* Hover elevation
+
+### Glass Navigation
+
+```css
+.glass-navbar
+```
+
+Designed specifically for navigation interfaces with stronger blur, transparency, borders, and layered shadows.
+
+---
+
+## 🎞️ Animation System
+
+Aureon contains several reusable animations:
+
+| Animation            | Purpose                          |
+| -------------------- | -------------------------------- |
+| `float-gentle`       | Gentle vertical floating         |
+| `pulse-glow`         | Subtle glowing effect            |
+| `drift-left`         | Horizontal movement to the left  |
+| `drift-right`        | Horizontal movement to the right |
+| `photoSway1`         | Floating photo movement          |
+| `photoSway2`         | Floating photo movement          |
+| `photoSway3`         | Floating photo movement          |
+| `ropeSlackSway`      | Rope/hanging-element movement    |
+| `filmScroll`         | Continuous film-strip movement   |
+| `perforationsScroll` | Film perforation movement        |
+| `filmGrain`          | Cinematic film grain movement    |
+| `projectorLight`     | Projector-light pulsing effect   |
+
+Reusable animation classes are provided so components can apply these effects without redefining the animation logic.
+
+---
+
+## 🎥 Video Background
+
+The project provides a dedicated full-screen video container:
+
+```css
+.video-container
+```
+
+The video is positioned to cover the viewport while maintaining its aspect ratio.
+
+```css
+.video-container video {
+  object-fit: cover;
 }
+```
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-input-background: var(--input-background);
-  --color-switch-background: var(--switch-background);
-  --color-ring: var(--ring);
-  
-  /* Simplified accent colors */
-  --color-accent-blue: var(--accent-blue);
-  --color-accent-emerald: var(--accent-emerald);
-  --color-accent-purple: var(--accent-purple);
-  
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+On mobile devices, the project uses the dynamic viewport height:
+
+```css
+.video-container {
+  height: 100dvh;
 }
+```
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+This helps provide a better full-screen experience on modern mobile browsers.
 
-  body {
-    @apply bg-background text-foreground overflow-x-hidden;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    width: 100%;
-    max-width: 100vw;
-  }
-  
-  * {
-    box-sizing: border-box;
-  }
-  
-  /* Ensure no elements can cause horizontal overflow */
-  .container {
-    max-width: 100%;
-    overflow-x: hidden;
-  }
-  
-  /* Font utility classes */
-  .font-bagel {
-    font-family: 'Bagel Fat One', cursive;
-  }
-  
-  /* Simplified utility classes */
-  .clean-border {
-    border: 1px solid var(--border);
-  }
-  
-  .subtle-shadow {
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
-  }
-  
-  .elevated-shadow {
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  }
-  
-  .gentle-animation {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  
-  /* Enhanced Glass Effect */
-  .glass-effect {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(25px) saturate(1.5);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 
-      0 8px 32px rgba(0, 0, 0, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  }
-  
-  .glass-effect:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.25);
-    transform: translateY(-2px);
-  }
-  
-  /* Enhanced glass effect for better visibility */
-  .glass-navbar {
-    background: rgba(0, 0, 0, 0.15);
-    backdrop-filter: blur(30px) saturate(1.8);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 
-      0 8px 32px rgba(0, 0, 0, 0.4),
-      0 1px 1px rgba(255, 255, 255, 0.15),
-      inset 0 1px 0 rgba(255, 255, 255, 0.2),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
-  }
-  
-  /* Text shadow utilities for better readability */
-  .text-shadow-strong {
-    text-shadow: 
-      0 2px 4px rgba(0, 0, 0, 0.8),
-      0 1px 2px rgba(0, 0, 0, 0.9),
-      1px 1px 2px rgba(0, 0, 0, 0.8),
-      -1px -1px 2px rgba(0, 0, 0, 0.8);
-  }
-  
-  .text-shadow-medium {
-    text-shadow: 
-      0 1px 3px rgba(0, 0, 0, 0.7),
-      0 1px 1px rgba(0, 0, 0, 0.8),
-      1px 1px 1px rgba(0, 0, 0, 0.7),
-      -1px -1px 1px rgba(0, 0, 0, 0.7);
-  }
-  
-  /* Video Optimizations */
-  .video-container {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    overflow: hidden;
-  }
-  
-  .video-container video {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    min-width: 100%;
-    min-height: 100%;
-    width: auto;
-    height: auto;
-    transform: translateX(-50%) translateY(-50%);
-    object-fit: cover;
-  }
-  
-  /* Advanced Animations */
-  @keyframes float-gentle {
-    0%, 100% { 
-      transform: translateY(0px) rotate(0deg); 
-    }
-    50% { 
-      transform: translateY(-10px) rotate(1deg); 
-    }
-  }
-  
-  @keyframes pulse-glow {
-    0%, 100% { 
-      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
-    }
-    50% { 
-      box-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
-    }
-  }
-  
-  @keyframes drift-left {
-    0% { transform: translateX(0px); }
-    50% { transform: translateX(-15px); }
-    100% { transform: translateX(0px); }
-  }
-  
-  @keyframes drift-right {
-    0% { transform: translateX(0px); }
-    50% { transform: translateX(15px); }
-    100% { transform: translateX(0px); }
-  }
-  
-  @keyframes filmGrain {
-    0%, 100% {
-      transform: translateX(0) translateY(0);
-    }
-    25% {
-      transform: translateX(1px) translateY(1px);
-    }
-    50% {
-      transform: translateX(-1px) translateY(1px);
-    }
-    75% {
-      transform: translateX(1px) translateY(-1px);
-    }
-  }
-  
-  @keyframes projectorLight {
-    0%, 100% {
-      opacity: 0.05;
-      transform: translate(-50%, -50%) scale(1);
-    }
-    50% {
-      opacity: 0.15;
-      transform: translate(-50%, -50%) scale(1.1);
-    }
-  }
-  
-  @keyframes filmScroll {
-    from {
-      transform: translateX(0px);
-    }
-    to {
-      transform: translateX(-2272px);
-    }
-  }
-  
-  @keyframes perforationsScroll {
-    from {
-      transform: translateX(0px);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-  
-  @keyframes photoSway1 {
-    0%, 100% { 
-      transform: rotate(2deg) translateY(0px); 
-    }
-    50% { 
-      transform: rotate(-1deg) translateY(-3px); 
-    }
-  }
-  
-  @keyframes photoSway2 {
-    0%, 100% { 
-      transform: rotate(-1deg) translateY(0px); 
-    }
-    50% { 
-      transform: rotate(3deg) translateY(-2px); 
-    }
-  }
-  
-  @keyframes photoSway3 {
-    0%, 100% { 
-      transform: rotate(1deg) translateY(0px); 
-    }
-    50% { 
-      transform: rotate(-2deg) translateY(-4px); 
-    }
-  }
-  
-  @keyframes ropeSlackSway {
-    0%, 100% { 
-      transform: scaleY(1) translateY(0px); 
-    }
-    50% { 
-      transform: scaleY(1.02) translateY(1px); 
-    }
-  }
-  
-  .float-gentle {
-    animation: float-gentle 6s ease-in-out infinite;
-  }
-  
-  .pulse-glow {
-    animation: pulse-glow 3s ease-in-out infinite;
-  }
-  
-  .drift-left {
-    animation: drift-left 8s ease-in-out infinite;
-  }
-  
-  .drift-right {
-    animation: drift-right 7s ease-in-out infinite;
-  }
-  
-  .photo-sway-1 {
-    animation: photoSway1 8s ease-in-out infinite;
-  }
-  
-  .photo-sway-2 {
-    animation: photoSway2 9s ease-in-out infinite;
-  }
-  
-  .photo-sway-3 {
-    animation: photoSway3 7s ease-in-out infinite;
-  }
-  
-  .rope-sway {
-    animation: ropeSlackSway 12s ease-in-out infinite;
-  }
-  
-  .film-scroll-animation {
-    animation: filmScroll 28s linear infinite;
-  }
-  
-  .perforations-scroll-animation {
-    animation: perforationsScroll 28s linear infinite;
-  }
-  
-  /* Clean scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-  
-  ::-webkit-scrollbar-track {
-    background: var(--background);
-  }
-  
-  ::-webkit-scrollbar-thumb {
-    background: var(--border);
-    border-radius: 3px;
-  }
-  
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--ring);
-  }
-}
+---
 
-/**
- * Clean typography system
- */
-@layer base {
-  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
-    h1 {
-      font-size: 2.25rem; /* 36px */
-      font-weight: 900;
-      line-height: 1.1;
-      letter-spacing: -0.05em;
-    }
+## 📱 Responsive Design
 
-    h2 {
-      font-size: 1.875rem; /* 30px */
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.04em;
-    }
+Aureon includes specific optimizations for screens below `768px`.
 
-    h3 {
-      font-size: 1.5rem; /* 24px */
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -0.03em;
-    }
+These include:
 
-    h4 {
-      font-size: 1.25rem; /* 20px */
-      font-weight: 600;
-      line-height: 1.4;
-      letter-spacing: -0.02em;
-    }
+* Preventing horizontal scrolling
+* Dynamic viewport height
+* Reduced glass blur on mobile
+* Mobile menu optimization
+* Touch interaction improvements
+* Responsive containers
+* Full visibility of content sections
+* Prevention of overflowing absolute-positioned elements
 
-    p {
-      font-size: 1.125rem; /* 18px */
-      font-weight: var(--font-weight-normal);
-      line-height: 1.6;
-      letter-spacing: 0.01em;
-    }
+The design also includes ultra-wide screen handling for displays wider than `2560px`.
 
-    label {
-      font-size: 1rem; /* 16px */
-      font-weight: 500;
-      line-height: 1.5;
-    }
+---
 
-    button {
-      font-size: 1rem; /* 16px */
-      font-weight: 600;
-      line-height: 1.5;
-    }
+## ♿ Accessibility & Performance
 
-    input {
-      font-size: 1rem; /* 16px */
-      font-weight: var(--font-weight-normal);
-      line-height: 1.5;
-    }
-  }
-}
+The project respects operating-system accessibility preferences.
 
-html {
-  font-size: var(--font-size);
-  scroll-behavior: smooth;
-}
+When users enable reduced motion, animations and transitions are significantly reduced:
 
-/* Performance optimizations */
+```css
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
+```
 
-/* Mobile optimizations for video */
-@media (max-width: 768px) {
-  html, body {
-    overflow-x: hidden !important;
-    width: 100%;
-    max-width: 100vw;
-  }
-  
-  .video-container {
-    height: 100dvh; /* Use dynamic viewport height on mobile */
-  }
-  
-  /* Adjust glass effects for mobile */
-  .glass-effect {
-    backdrop-filter: blur(15px);
-  }
-  
-  .glass-navbar {
-    backdrop-filter: blur(20px);
-  }
-  
-  /* Mobile menu optimizations */
-  .mobile-menu-panel {
-    /* Ensure mobile menu is always on top */
-    z-index: 9999;
-    max-width: 90vw;
-  }
-  
-  /* Prevent horizontal scroll when mobile menu is open */
-  body.mobile-menu-open {
-    overflow-x: hidden;
-    position: fixed;
-    width: 100%;
-  }
-  
-  /* Ensure touch interactions work well on mobile */
-  .mobile-menu-link {
-    -webkit-tap-highlight-color: rgba(255, 255, 255, 0.1);
-    touch-action: manipulation;
-  }
-  
-  /* Force all sections to stay within viewport */
-  section {
-    max-width: 100vw;
-    overflow-x: hidden;
-  }
-  
-  /* Ensure containers don't exceed viewport */
-  .container {
-    max-width: 100vw !important;
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-  
-  /* Prevent scrollbars in Services section */
-  #services {
-    overflow: visible !important;
-  }
-  
-  #services * {
-    overflow: visible !important;
-  }
-  
-  #services::-webkit-scrollbar,
-  #services *::-webkit-scrollbar {
-    display: none !important;
-    width: 0 !important;
-    height: 0 !important;
-  }
-  
-  /* Prevent scrollbars in Team section */
-  #team,
-  section[aria-label="Team section"],
-  section[aria-label="Team section"] * {
-    overflow: visible !important;
-    max-height: none !important;
-    height: auto !important;
-    min-height: 0 !important;
-  }
-  
-  #team::-webkit-scrollbar,
-  #team *::-webkit-scrollbar,
-  section[aria-label="Team section"]::-webkit-scrollbar,
-  section[aria-label="Team section"] *::-webkit-scrollbar {
-    display: none !important;
-    width: 0 !important;
-    height: 0 !important;
-  }
-  
-  /* Force Team section to be fully visible */
-  section[aria-label="Team section"] {
-    overflow: visible !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-  }
-  
-  /* Fix any absolute positioned elements that might overflow */
-  [class*="absolute"] {
-    max-width: 100vw;
-  }
-}
+This helps make the experience more comfortable for users who are sensitive to motion.
 
-/* Ultra-wide screen optimizations */
-@media (min-width: 2560px) {
-  .video-container video {
-    object-position: center center;
-  }
-}
+---
 
-This project was built with [Lovable](https://lovable.dev).
+## 🧱 Utility Classes
 
-## Build with Lovable
+Several reusable utility classes are included:
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/26e4a1a8-4e90-4e84-b1a9-e2f828295289).
+```text
+.font-bagel
+.clean-border
+.subtle-shadow
+.elevated-shadow
+.gentle-animation
+.glass-effect
+.glass-navbar
+.text-shadow-strong
+.text-shadow-medium
+.float-gentle
+.pulse-glow
+.drift-left
+.drift-right
+.photo-sway-1
+.photo-sway-2
+.photo-sway-3
+.rope-sway
+.film-scroll-animation
+.perforations-scroll-animation
+```
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+These utilities make it easier to maintain consistent styling throughout the application.
 
-## Development
+---
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## 🚀 Getting Started
 
-```sh
+### Prerequisites
+
+Make sure you have the following installed:
+
+* [Node.js](https://nodejs.org/)
+* npm
+* Git
+
+### 1. Clone the repository
+
+```bash
 git clone <this-repository-url>
+```
+
+### 2. Navigate into the project
+
+```bash
 cd <repository-name>
-npm i
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
 npm run dev
 ```
+
+The application will then be available through the local development URL shown in your terminal.
+
+---
+
+## 📁 Project Structure
+
+A typical project structure can be organized as:
+
+```text
+project-aureon/
+│
+├── public/
+│   └── assets/
+│
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── styles/
+│   └── ...
+│
+├── package.json
+├── README.md
+└── ...
+```
+
+> The exact structure may vary depending on the current implementation.
+
+---
+
+## 🛠️ Development
+
+Aureon was initially created using **Lovable**, with changes synchronized to the repository.
+
+Development can also be performed locally using Node.js and npm.
+
+For local development:
+
+```bash
+npm install
+npm run dev
+```
+
+---
+
+## 🌐 Browser Support
+
+The project uses modern web technologies including:
+
+* CSS Custom Properties
+* CSS Backdrop Filters
+* CSS Animations
+* Dynamic Viewport Units
+* Modern responsive CSS
+* Reduced-motion media queries
+
+For the best experience, use a modern version of:
+
+* Chrome
+* Edge
+* Firefox
+* Safari
+
+---
+
+## 📌 Design Philosophy
+
+Project Aureon is built around a simple principle:
+
+> **Minimal structure. Cinematic atmosphere. Smooth interaction.**
+
+The interface combines a neutral foundation with carefully controlled accents, glass surfaces, atmospheric animations, and cinematic visual treatments.
+
+Rather than overwhelming the user with visual elements, Aureon uses motion, depth, typography, and contrast to create a memorable experience.
+
+
+6. Push the branch
+
+```bash
+git push origin feature/your-feature
+```
+
+7. Open a Pull Request
+
+---
+
+## 📄 License
+
+Add your preferred license here, for example:
+
+```text
+MIT License
+```
+
+---
+
+## 💡 Acknowledgements
+
+* **Lovable** — Initial project development and workflow
+* **Google Fonts** — Bagel Fat One typography
+* **Open-source web technologies** — For the underlying development ecosystem
+---
+
+<p align="center">
+  Built with creativity, code, and a little cinematic magic. ✨
+</p>
